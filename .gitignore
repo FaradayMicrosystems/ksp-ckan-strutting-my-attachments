@@ -1,0 +1,6 @@
+dist/
+GameData/StrutAll/Plugins/*.dll
+GameData/StrutAll/LICENSE.txt
+bin/
+obj/
+*.user

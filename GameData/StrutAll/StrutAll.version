@@ -1,0 +1,7 @@
+{
+    "NAME": "StrutAll",
+    "URL": "https://github.com/FaradayMicrosystems/ksp-ckan-strutting-my-attachments/raw/main/GameData/StrutAll/StrutAll.version",
+    "DOWNLOAD": "https://github.com/FaradayMicrosystems/ksp-ckan-strutting-my-attachments/releases/latest",
+    "VERSION": { "MAJOR": 0, "MINOR": 0, "PATCH": 1, "BUILD": 0 },
+    "KSP_VERSION": { "MAJOR": 1, "MINOR": 12, "PATCH": 5 }
+}

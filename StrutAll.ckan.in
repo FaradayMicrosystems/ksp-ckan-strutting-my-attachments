@@ -1,0 +1,30 @@
+{
+    "spec_version": "v1.4",
+    "identifier": "StrutAll",
+    "name": "StrutAll",
+    "abstract": "One-click auto-strut and rigid attachment for every part, from a toolbar button in the VAB and SPH.",
+    "author": "FaradayMicrosystems",
+    "version": "@VERSION@",
+    "ksp_version": "1.12.5",
+    "license": "MIT",
+    "release_status": "stable",
+    "resources": {
+        "homepage": "https://github.com/FaradayMicrosystems/ksp-ckan-strutting-my-attachments",
+        "repository": "https://github.com/FaradayMicrosystems/ksp-ckan-strutting-my-attachments",
+        "bugtracker": "https://github.com/FaradayMicrosystems/ksp-ckan-strutting-my-attachments/issues"
+    },
+    "tags": [ "plugin", "editor", "convenience" ],
+    "download": "@DOWNLOAD@",
+    "download_size": @SIZE@,
+    "download_hash": {
+        "sha1": "@SHA1@",
+        "sha256": "@SHA256@"
+    },
+    "download_content_type": "application/zip",
+    "install": [
+        {
+            "find": "StrutAll",
+            "install_to": "GameData"
+        }
+    ]
+}
