@@ -30,7 +30,7 @@ Download `StrutAll-x.y.z.zip` from the release and unzip it into your KSP folder
 
 ## Building
 
-GitHub Actions builds every push. Pushing a `v*` tag publishes a release with the zip and a matching `StrutAll.ckan`, with the download size and hashes filled in.
+GitHub Actions builds every push. When you publish a release on GitHub, Actions builds the mod and attaches `StrutAll-x.y.z.zip` and a matching `StrutAll.ckan` to it, with the download size and hashes filled in.
 
 To build locally on Linux or macOS with Mono:
 
@@ -44,7 +44,9 @@ CI compiles against the stripped public reference assemblies from [KSPModdingLib
 ## Releasing a new version
 
 1. Bump the version in `Source/StrutAll/StrutAll.cs` (the `AssemblyVersion` and `KSPAssembly` lines) and in `GameData/StrutAll/StrutAll.version`.
-2. Commit, then `git tag v0.0.2 && git push --tags`.
+2. Commit and push.
+3. On GitHub, go to **Releases → Draft a new release**, create tag `v0.0.2` on `main`, and click **Publish release**.
+4. Wait about a minute. The zip and `StrutAll.ckan` appear on the release.
 
 ## License
 

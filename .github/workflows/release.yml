@@ -3,9 +3,10 @@ name: Build & Release
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+  release:
+    types: [ published ]   # publish a release in the GitHub UI -> assets get built and attached
 
 permissions:
   contents: write
@@ -29,7 +30,7 @@ jobs:
 
       - name: Package
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="0.0.0-dev"; fi
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then V="${GITHUB_REF_NAME#v}"; else V="0.0.0-dev"; fi
           ./package.sh "$V"
 
       - uses: actions/upload-artifact@v5
@@ -37,16 +38,8 @@ jobs:
           name: StrutAll
           path: dist/*
 
-      - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Attach zip + .ckan to the release
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          # The release may already exist (e.g. created from the GitHub UI, which also creates the tag).
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" dist/* \
-              --title "StrutAll $GITHUB_REF_NAME" \
-              --notes "For KSP 1.12.5. Install with CKAN: File → Install from .ckan… and pick StrutAll.ckan from this release. Or unzip into your KSP folder."
-          fi
+        run: gh release upload "$GITHUB_REF_NAME" dist/* --clobber
