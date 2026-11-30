@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Mono compiler
         run: sudo apt-get update -qq && sudo apt-get install -y -qq mono-mcs zip
@@ -32,7 +32,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="0.0.0-dev"; fi
           ./package.sh "$V"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: StrutAll
           path: dist/*
@@ -42,6 +42,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --title "StrutAll $GITHUB_REF_NAME" \
-            --notes "For KSP 1.12.5. Install with CKAN: File → Install from .ckan… and pick StrutAll.ckan from this release. Or unzip into your KSP folder."
+          # The release may already exist (e.g. created from the GitHub UI, which also creates the tag).
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --title "StrutAll $GITHUB_REF_NAME" \
+              --notes "For KSP 1.12.5. Install with CKAN: File → Install from .ckan… and pick StrutAll.ckan from this release. Or unzip into your KSP folder."
+          fi
